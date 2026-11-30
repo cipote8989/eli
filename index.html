@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hola, mi princesita hermosa ❤️</title>
+<style>
+:root{--bg:#3a1028;--bg2:#711b45;--pink:#ff9ecb;--purple:#ff5b9d;--text:#fff;--card:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,"Times New Roman",serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2{font-weight:normal;text-align:center}
+h2{font-size:2rem;color:var(--pink);margin-bottom:8px}
+section{padding:60px 18px;max-width:1000px;margin:auto;display:none}
+section.show{display:block;animation:in .8s}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+#welcome{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#welcome h1{font-size:clamp(2rem,8vw,4rem);background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;color:transparent;animation:pulse 3s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+button,.btn{background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;border:0;border-radius:30px;padding:12px 26px;font:inherit;cursor:pointer;display:inline-block;margin:10px 4px}
+button:hover,.btn:hover{filter:brightness(1.15)}
+nav{position:sticky;top:0;z-index:5;display:none;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px;background:rgba(58,16,40,.92);backdrop-filter:blur(8px)}
+nav button{padding:7px 14px;font-size:.85rem;margin:0}
+.sub{text-align:center;opacity:.8;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.photo{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid rgba(255,158,203,.45);transition:.3s}
+.photo:hover{transform:translateY(-5px) rotate(-1deg)}
+.photo .img{aspect-ratio:4/5;background:#8b315b center/cover;display:flex;align-items:center;justify-content:center;font-size:2.5rem;cursor:pointer}
+.reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.r{background:var(--card);border:1px solid rgba(255,158,203,.5);border-radius:16px;min-height:120px;padding:12px;font-size:.88rem;line-height:1.35;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;animation:in .6s both;transition:.3s}
+.r b{font-size:1.8rem;color:var(--pink)}
+.r.open{background:linear-gradient(135deg,rgba(255,158,203,.38),rgba(255,91,157,.38))}
+.promises{list-style:none;display:grid;gap:10px;max-width:640px;margin:auto}
+.promises li{background:var(--card);border-left:4px solid var(--pink);padding:12px 16px;border-radius:10px}
+#letter{background:#fff8fb;color:#3a1a4a;border-radius:18px;padding:28px;max-width:680px;margin:20px auto;line-height:1.7;outline:none;font-size:1.05rem;white-space:pre-wrap}
+.final{display:none;text-align:center;margin:30px auto;font-size:1.4rem;color:var(--pink)}
+.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:1;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+#music{position:fixed;right:14px;bottom:14px;z-index:9;margin:0;padding:10px 14px}
+input[type=text]{width:100%;max-width:420px;padding:10px;border-radius:20px;border:0;font:inherit}
+.center{text-align:center}
+iframe{width:100%;max-width:560px;height:315px;border:0;border-radius:14px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<div id="welcome">
+  <h1>Hola, mi princesita hermosa ❤️</h1>
+  <button onclick="start()">Comenzar ✨</button>
+</div>
+
+<nav id="nav">
+  <button onclick="go('galeria')">Recuerdos</button>
+  <button onclick="go('razones')">100 razones</button>
+  <button onclick="go('promesas')">Promesas</button>
+  <button onclick="go('carta')">Carta</button>
+  <button onclick="go('cancion')">Canción</button>
+</nav>
+
+<section id="galeria">
+  <h2>Galería de recuerdos</h2>
+  <div class="center"><label class="btn">📷 Subir fotos<input type="file" accept="image/*" multiple hidden id="multi"></label></div>
+  <div class="grid" id="galGrid"></div>
+</section>
+
+<section id="razones">
+  <h2>100 razones por las que te amo</h2>
+  <p class="sub">Abre cada tarjeta. <span id="count">0</span>/100</p>
+  <div class="reasons" id="reasons"></div>
+  <div class="final" id="final">Y si tuviera que volver a elegir,<br>te elegiría otras mil veces ❤️<br><button onclick="go('carta')">Leer mi carta</button></div>
+</section>
+
+<section id="promesas">
+  <h2>Mis promesas</h2>
+  <p class="sub">Promesas que deseo cumplir.</p>
+  <ul class="promises" id="prom"></ul>
+  <div class="center"><button onclick="addPromise()">+ Agregar promesa</button></div>
+</section>
+
+<section id="carta">
+  <h2>Carta para mi novia</h2>
+  <div id="letter" contenteditable="true">Mi princesita hermosa,
+
+Desde que te conocí no he teniedo ojos para más naide, contigo siempre he querido y siempre lo voy a querer.
+Gracias por estar siempre para mi, no sabes lo mucho que te amo.
+Gracias por estos 4 años juntos mi reina hermosa❤️</div>
+</section>
+
+<section id="cancion">
+  <h2>Nuestra canción</h2>
+  <p class="sub">Pega un enlace de YouTube o sube el archivo de audio.</p>
+  <div class="center">
+    <input type="text" id="yt" placeholder="Tu siempre seras mi magia"><br>
+    <button onclick="setYT()">Poner canción</button>
+    <label class="btn">🎵 Subir audio<input type="file" accept="audio/*" hidden id="aud"></label>
+    <div id="player"></div>
+  </div>
+</section>
+
+<audio id="audio" loop></audio>
+<button id="music" onclick="toggleMusic()">🎵 Música</button>
+
+<script>
+const R=["tu sonrisa puede alegrarme cualquier día.","tienes una forma única de hacerme feliz.","eres una de las personas más especiales de mi vida.","tus ojos tienen algo que me encanta.","me encanta escucharte hablar.","hasta los momentos más simples son bonitos contigo.","haces que te extrañe incluso cuando acabamos de despedirnos.","contigo puedo ser yo mismo.","me haces sentir querido.","tu felicidad también es importante para mí.","me encanta la manera en que me miras.","tienes una belleza que va mucho más allá de lo físico.","tu voz es de mis sonidos favoritos.","siempre encuentro una razón para pensar en ti.","me haces sonreír sin darte cuenta.","me encanta compartir mi tiempo contigo.","eres mi pensamiento bonito del día.","cada conversación contigo vale la pena.","haces que mi mundo sea más bonito.","no necesito un día especial para demostrarte cuánto te amo.","me encanta cómo eres.","tienes detalles que nunca pasan desapercibidos.","me haces sentir afortunado.","contigo quiero vivir muchas experiencias.","me encanta conocer cada parte de ti.","eres mi persona favorita para compartir mis alegrías.","incluso tus pequeños gestos me enamoran.","me gusta cuidarte.","quiero verte cumplir todos tus sueños.","me inspiras a ser mejor persona.","haces especiales los días normales.","me encanta cuando te ríes.","tu presencia me transmite tranquilidad.","siempre quiero saber cómo estás.","me gusta escucharte incluso cuando hablas de cualquier cosa.","tienes una manera especial de conquistarme.","eres hermosa incluso cuando no te das cuenta.","me encanta hacerte feliz.","contigo quiero construir recuerdos.","cada fotografía tuya me saca una sonrisa.","me gusta imaginar nuestro futuro.","eres alguien a quien quiero cuidar.","me encanta recibir tus mensajes.","haces que la distancia se sienta más difícil.","siempre quiero tener un poquito más de tiempo contigo.","tus abrazos son de mis lugares favoritos.","me encanta tu personalidad.","tienes una luz que te hace diferente.","me haces sentir que el amor es algo maravilloso.","eres mi casualidad favorita.","quiero acompañarte en tus días buenos y malos.","me gusta celebrar tus logros.","quiero ser parte de tus mejores recuerdos.","me encanta cuando me cuentas tus cosas.","contigo puedo imaginar mil aventuras.","me gusta la confianza que podemos construir.","no hay otra persona exactamente como tú.","me encanta verte feliz.","quiero apoyarte en cada paso.","haces que quiera demostrarte mi amor cada día.","eres importante para mí.","me gusta aprender cosas nuevas de ti.","hasta extrañarte me recuerda lo mucho que te quiero.","me encanta compartir mis sueños contigo.","quiero conocer todos tus lugares favoritos.","me gusta descubrir nuevas razones para enamorarme de ti.","tu cariño significa muchísimo para mí.","haces que un mensaje tuyo cambie mi día.","quiero estar presente en tus momentos importantes.","me encanta tu forma de ser.","quiero verte crecer y alcanzar tus metas.","me haces creer en los pequeños detalles.","me encanta pensar en ti antes de dormir.","eres parte de mis pensamientos más bonitos.","quiero darte motivos para sonreír.","me gusta la idea de seguir eligiéndote.","contigo quiero que los días duren más.","me encanta cuando compartimos tonterías.","quiero conocer cada una de tus versiones.","quiero ser alguien con quien puedas contar.","me haces sentir que vale la pena intentarlo.","tu compañía es un regalo.","me gusta imaginar viajes y aventuras contigo.","quiero celebrar muchos cumpleaños a tu lado.","me encanta la emoción de volver a verte.","quiero llenar nuestra historia de recuerdos.","me haces querer escribir cosas bonitas.","eres una persona que merece muchísimo amor.","quiero respetarte y escucharte siempre.","me encanta cuando eres espontánea.","tienes detalles que hacen que te admire.","quiero seguir descubriendo el mundo contigo.","me haces feliz de maneras que no siempre sé explicar.","no me canso de decirte lo hermosa que eres.","quiero que nunca dudes de lo importante que eres para mí.","cada día encuentro algo nuevo que me encanta de ti.","quiero seguir construyendo algo bonito contigo.","entre tantas personas, mi corazón te eligió a ti.","simplemente eres tú, y eso es más que suficiente."];
+
+const P=["escucharte siempre, incluso cuando el día sea difícil.","ser sincero contigo en las alegrías y en los problemas.","cuidar tu corazón como si fuera el mío.","apoyar tus sueños, por grandes que sean.","celebrar cada uno de tus logros como si fueran míos.","recordarte lo hermosa que eres, aunque ya lo sepas.","respetar tus tiempos, tus gustos y tu espacio.","estar a tu lado en tus días malos.","no dejar que la rutina apague nuestra ilusión.","pedirte perdón cuando me equivoque.","guardar cada recuerdo nuestro con cariño.","hacerte reír aunque sea con mis tonterías.","tener detalles contigo sin que sea una fecha especial.","resolver nuestras diferencias hablando con calma.","no dejar de elegirte nunca.","planear aventuras contigo y cumplirlas.","darte los buenos días y las buenas noches con ganas.","ser alguien en quien siempre puedas confiar.","aprender de ti cada día.","amarte hoy más que ayer."];
+
+const $=id=>document.getElementById(id);
+function start(){$("welcome").style.display="none";$("nav").style.display="flex";go("galeria");startSong();}
+function go(id){document.querySelectorAll("section").forEach(s=>s.classList.remove("show"));$(id).classList.add("show");window.scrollTo(0,0);}
+
+function readImg(file,cb){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file);}
+function makeCard(gridId,src){
+  const d=document.createElement("div");d.className="photo";
+  const i=document.createElement("div");i.className="img";
+  if(src)i.style.backgroundImage="url("+src+")";else i.textContent="📷";
+  const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.hidden=true;
+  inp.onchange=()=>readImg(inp.files[0],u=>{i.style.backgroundImage="url("+u+")";i.textContent="";});
+  i.onclick=()=>inp.click();
+  d.append(i,inp);$(gridId).append(d);
+}
+function addCard(g){makeCard(g);}
+$("multi").onchange=e=>[...e.target.files].forEach(f=>readImg(f,u=>makeCard("galGrid",u)));
+const EXT=["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
+function findPhoto(n,cb,i=0){
+  if(i>=EXT.length)return cb(null);
+  const im=new Image(),src="fotos/"+n+"."+EXT[i];
+  im.onload=()=>cb(src);im.onerror=()=>findPhoto(n,cb,i+1);im.src=src;
+}
+function loadPhotos(n=1,miss=0){
+  if(n>100||miss>=3)return;
+  findPhoto(n,src=>{
+    if(!src)return loadPhotos(n+1,miss+1);
+    makeCard("galGrid",src);
+    loadPhotos(n+1,0);
+  });
+}
+loadPhotos();
+
+let opened=new Set();
+R.forEach((t,n)=>{
+  const c=document.createElement("div");c.className="r";c.style.animationDelay=(n%12)*0.05+"s";
+  c.innerHTML="<b>"+(n+1)+"</b>";
+  c.onclick=()=>{
+    if(!c.classList.toggle("open")){c.innerHTML="<b>"+(n+1)+"</b>";return;}
+    c.textContent="Porque "+t;opened.add(n);$("count").textContent=opened.size;
+    if(opened.size==100){$("final").style.display="block";burst();}
+  };
+  $("reasons").append(c);
+});
+
+function addPromise(txt){
+  const l=document.createElement("li");
+  l.contentEditable="true";
+  l.textContent=typeof txt==="string"?"Prometo "+txt:"Prometo ...";
+  $("prom").append(l);
+}
+P.forEach(addPromise);
+
+function setYT(){
+  const m=$("yt").value.match(/(?:v=|youtu\.be\/)([\w-]{11})/);
+  if(!m){alert("Pega un enlace válido de YouTube");return;}
+  $("player").innerHTML='<iframe src="https://www.youtube.com/embed/'+m[1]+'" allow="autoplay;encrypted-media" allowfullscreen></iframe>';
+}
+const SONG="XpPRXTAUw_o";
+$("player").innerHTML='<iframe src="https://www.youtube.com/embed/'+SONG+'?autoplay=1&playsinline=1&enablejsapi=1" allow="autoplay;encrypted-media" allowfullscreen></iframe><p style="margin-top:10px"><a class="btn" href="https://youtu.be/XpPRXTAUw_o" target="_blank" rel="noopener">Abrir en YouTube</a></p>';
+function startSong(){
+  const frame=$("player").querySelector("iframe");
+  if(frame)frame.contentWindow.postMessage('{"event":"command","func":"playVideo","args":[]}',"https://www.youtube.com");
+}
+$("aud").onchange=e=>{$("audio").src=URL.createObjectURL(e.target.files[0]);$("audio").play();};
+function toggleMusic(){const a=$("audio");if(!a.src){go("cancion");return;}a.paused?a.play():a.pause();}
+
+function heart(){
+  const h=document.createElement("span");h.className="heart";
+  h.textContent="🖤";
+  h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*20)+"px";
+  h.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.append(h);setTimeout(()=>h.remove(),12000);
+}
+setInterval(heart,700);
+function burst(){for(let i=0;i<40;i++)setTimeout(heart,i*60);}
+</script>
+</body>
+</html>
